@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Política de privacidad · Aura</title>
+<meta name="description" content="Política de privacidad de Aura, asistente personal de uso privado.">
+<meta name="robots" content="noindex">
+<style>
+  :root {
+    --bg: #07070d; --text: #e8e6f0; --muted: #a3a0b6;
+    --a1: #7c5cff; --a2: #22d3ee; --a3: #f472b6;
+    --card: rgba(255,255,255,0.04); --line: rgba(255,255,255,0.09);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); line-height: 1.7;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif; }
+  .aurora { position: fixed; inset: 0; z-index: -1; overflow: hidden; filter: blur(90px); opacity: .28; }
+  .aurora span { position: absolute; border-radius: 50%; animation: drift 30s ease-in-out infinite alternate; }
+  .aurora span:nth-child(1) { width: 50vmax; height: 50vmax; background: var(--a1); top: -25vmax; right: -15vmax; }
+  .aurora span:nth-child(2) { width: 40vmax; height: 40vmax; background: var(--a2); bottom: -25vmax; left: -15vmax; animation-delay: -10s; }
+  @keyframes drift { to { transform: translate(-6vmax, 8vmax) scale(1.1); } }
+
+  header, main, footer { width: min(820px, 92vw); margin: 0 auto; }
+  header { padding: 4rem 0 2rem; }
+  .back { font-size: .9rem; }
+  h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); letter-spacing: -0.03em; line-height: 1.1; margin: 1.2rem 0 .6rem;
+    background: linear-gradient(90deg, var(--text), var(--a2), var(--a1));
+    -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .meta { color: var(--muted); font-size: .95rem; }
+
+  main { padding-bottom: 3rem; }
+  section { padding: 1.6rem 1.8rem; margin: 1rem 0; border: 1px solid var(--line); border-radius: 18px;
+    background: var(--card); backdrop-filter: blur(8px);
+    opacity: 0; transform: translateY(10px); animation: rise .6s ease forwards; }
+  section:nth-of-type(2) { animation-delay: .05s; } section:nth-of-type(3) { animation-delay: .1s; }
+  section:nth-of-type(4) { animation-delay: .15s; } section:nth-of-type(5) { animation-delay: .2s; }
+  section:nth-of-type(n+6) { animation-delay: .25s; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  h2 { font-size: 1.2rem; margin-bottom: .7rem; display: flex; align-items: center; gap: .6rem; }
+  h2::before { content: ""; width: 10px; height: 10px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--a1), var(--a2)); flex: none; }
+  p + p, p + ul, ul + p { margin-top: .7rem; }
+  ul { padding-left: 1.3rem; }
+  li { margin: .35rem 0; }
+  li::marker { color: var(--a1); }
+  strong { color: #fff; }
+  code { font-family: ui-monospace, Consolas, monospace; font-size: .9em; padding: .1em .4em;
+    border-radius: 6px; background: rgba(124,92,255,.14); }
+  .quote { border-left: 3px solid var(--a2); padding: .8rem 1.1rem; margin-top: .4rem;
+    background: rgba(34,211,238,.06); border-radius: 0 12px 12px 0; }
+  a { color: var(--a2); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color .2s; }
+  a:hover { border-color: currentColor; }
+  footer { padding: 2rem 0 2.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem;
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    section { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><span></span><span></span></div>
+
+<header>
+  <a class="back" href="./">← Volver a Aura</a>
+  <h1>Política de privacidad</h1>
+  <p class="meta">Última actualización: 4 de diciembre de 2026</p>
+</header>
+
+<main>
+  <section>
+    <h2>Qué es Aura</h2>
+    <p>Aura es un asistente personal de <strong>uso privado</strong> creado y utilizado únicamente por su propietario. No es un servicio público: no admite registros, no tiene otros usuarios y solo la cuenta de Google de su propietario la ha autorizado.</p>
+    <p>Esta política explica qué datos de Google usa Aura, para qué, con quién se comparten, cuánto tiempo se guardan y cómo revocar el acceso.</p>
+  </section>
+
+  <section>
+    <h2>Datos de Google a los que accede</h2>
+    <p>Aura accede, <strong>solo en modo lectura</strong>, a la cuenta de Google de su propietario con estos permisos:</p>
+    <ul>
+      <li><code>gmail.readonly</code>: leer los correos de Gmail. No puede enviar, borrar, mover ni marcar correos como leídos.</li>
+      <li><code>calendar.readonly</code>: leer los eventos de Google Calendar. No puede crear, cambiar ni borrar eventos.</li>
+    </ul>
+    <p>No accede a ningún otro dato de Google ni a cuentas de otras personas.</p>
+  </section>
+
+  <section>
+    <h2>Para qué se usan</h2>
+    <p>Únicamente para dar a su propietario estas funciones:</p>
+    <ul>
+      <li>Resúmenes de los correos nuevos que le importan.</li>
+      <li>Avisos de correos importantes.</li>
+      <li>Recordatorios de los próximos eventos del calendario.</li>
+      <li>Responder a lo que su propietario pregunte sobre su propio correo y su agenda.</li>
+    </ul>
+    <p>Antes de que un correo llegue a cualquier modelo de IA, un filtro automático descarta los correos de seguridad (códigos de verificación, enlaces de acceso o de cambio de contraseña), que nunca se procesan ni se guardan. De los correos de bancos y pagos solo se avisa de que han llegado, sin leer su contenido. En el resto se sustituyen los números largos y los enlaces antes de procesarlos.</p>
+  </section>
+
+  <section>
+    <h2>Con quién se comparten</h2>
+    <p>Solo con estos servicios, y solo lo necesario para las funciones anteriores:</p>
+    <ul>
+      <li><strong>Google (Gemini API)</strong>: procesa el contenido de los correos que pasan el filtro y de los eventos para generar resúmenes, avisos y respuestas. Según las condiciones de Google para el Espacio Económico Europeo, estos datos <strong>no se usan para entrenar sus modelos</strong>. Google puede conservarlos durante un tiempo limitado únicamente para detectar abusos.</li>
+      <li><strong>Telegram</strong>: entrega los mensajes a su propietario. Los avisos automáticos solo llevan el remitente, el asunto y una línea de resumen. Cuando su propietario pregunta por un correo o un evento, la respuesta de Aura, que puede incluir parte de su contenido, le llega también por Telegram.</li>
+      <li><strong>Buscadores web y Exa</strong>: si su propietario pide buscar en internet algo relacionado con un correo o un evento, el texto de esa búsqueda se envía a buscadores web, y las direcciones de las páginas que hay que leer se envían a Exa, un servicio que extrae su contenido.</li>
+    </ul>
+    <p>Además:</p>
+    <ul>
+      <li>Los datos <strong>no se venden</strong> ni se ceden a terceros.</li>
+      <li>No se usan para <strong>publicidad</strong> ni para crear perfiles.</li>
+      <li>No se usan para desarrollar, mejorar ni <strong>entrenar modelos de IA o de aprendizaje automático generalizados</strong>.</li>
+      <li>Ninguna persona, aparte de su propietario, lee estos datos. Las únicas excepciones son las que permite la política de Google: seguridad, cumplimiento de la ley o consentimiento expreso de su propietario.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Dónde se guardan y durante cuánto tiempo</h2>
+    <p>Los datos de Google se guardan en un dispositivo propio. Aparte de Google (Gemini) y Telegram, descritos arriba, no se suben a ningún otro servicio.</p>
+    <ul>
+      <li><strong>Token de acceso de Google</strong>: lo guarda una cuenta del sistema aparte, protegida por permisos, a la que solo accede el proceso que lee el correo. El asistente no puede leerlo. Se conserva hasta que su propietario revoque el acceso.</li>
+      <li><strong>Correos que pasan el filtro</strong>: solo los datos necesarios (remitente, asunto, fecha y como mucho 1.500 caracteres del texto, sin adjuntos), en un archivo que se <strong>sobrescribe en cada lectura</strong>.</li>
+      <li><strong>Correos descartados por el filtro</strong>: no se guardan.</li>
+      <li><strong>Resúmenes y conversaciones</strong>: en el historial de Aura, durante un <strong>máximo de 30 días</strong>. Después se borran automáticamente.</li>
+      <li><strong>Copias de seguridad</strong>: las copias semanales del historial se guardan en dispositivos propios y se conservan 4 semanas. Por eso, un dato puede durar en ellas hasta unas 4 semanas más.</li>
+      <li><strong>Memoria y notas</strong>: Aura no guarda el contenido de los correos en su memoria a largo plazo ni en notas, salvo que su propietario se lo pida expresamente.</li>
+      <li><strong>Telegram</strong>: los mensajes permanecen en el chat de su propietario hasta que los borre.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Cumplimiento de la política de Google</h2>
+    <p class="quote">El uso y la transferencia a cualquier otra aplicación de la información recibida de las APIs de Google cumplirá la <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Política de datos de usuario de los servicios de API de Google</a>, incluidos los requisitos de uso limitado.</p>
+  </section>
+
+  <section>
+    <h2>Cómo revocar el acceso</h2>
+    <p>El acceso se puede revocar en cualquier momento en <a href="https://myaccount.google.com/permissions" rel="noopener">myaccount.google.com/permissions</a>. Al revocarlo, el token deja de funcionar y Aura ya no puede leer el correo ni el calendario.</p>
+  </section>
+
+  <section>
+    <h2>Contacto</h2>
+    <p>Para cualquier pregunta sobre esta política: <a href="mailto:aura.contacto.jt@gmail.com">aura.contacto.jt@gmail.com</a>.</p>
+  </section>
+</main>
+
+<footer>
+  <span>© 2026 Aura · proyecto personal</span>
+  <a href="./">Inicio</a>
+</footer>
+</body>
+</html>
