@@ -82,7 +82,7 @@
       <li><code>gmail.readonly</code>: leer los correos de Gmail. No puede enviar, borrar, mover ni marcar correos como leídos.</li>
       <li><code>calendar.readonly</code>: leer los eventos de Google Calendar. No puede crear, cambiar ni borrar eventos.</li>
     </ul>
-    <p>No accede a ningún otro dato de Google ni a cuentas de otras personas.</p>
+    <p>Esto incluye los correos que su propietario reenvía a su Gmail desde otras cuentas de correo suyas y los que llegan a la dirección de contacto de Aura, que también se reenvían a ese Gmail. No accede a ningún otro dato de Google ni a cuentas de otras personas.</p>
   </section>
 
   <section>
@@ -102,7 +102,7 @@
     <p>Solo con estos servicios, y solo lo necesario para las funciones anteriores:</p>
     <ul>
       <li><strong>Google (Gemini API)</strong>: procesa el contenido de los correos que pasan el filtro y de los eventos para generar resúmenes, avisos y respuestas. Según las condiciones de Google para el Espacio Económico Europeo, estos datos <strong>no se usan para entrenar sus modelos</strong>. Google puede conservarlos durante un tiempo limitado únicamente para detectar abusos.</li>
-      <li><strong>Telegram</strong>: entrega los mensajes a su propietario. Los avisos automáticos solo llevan el remitente, el asunto y una línea de resumen. Cuando su propietario pregunta por un correo o un evento, la respuesta de Aura, que puede incluir parte de su contenido, le llega también por Telegram.</li>
+      <li><strong>Telegram</strong>: entrega los mensajes a su propietario. Los avisos automáticos solo llevan la cuenta de la que viene el correo, el remitente, el asunto y una línea de resumen. Cuando su propietario pregunta por un correo o un evento, la respuesta de Aura, que puede incluir parte de su contenido, le llega también por Telegram.</li>
       <li><strong>Buscadores web y Exa</strong>: si su propietario pide buscar en internet algo relacionado con un correo o un evento, el texto de esa búsqueda se envía a buscadores web, y las direcciones de las páginas que hay que leer se envían a Exa, un servicio que extrae su contenido.</li>
     </ul>
     <p>Además:</p>
@@ -119,7 +119,7 @@
     <p>Los datos de Google se guardan en un dispositivo propio. Aparte de Google (Gemini) y Telegram, descritos arriba, no se suben a ningún otro servicio.</p>
     <ul>
       <li><strong>Token de acceso de Google</strong>: lo guarda una cuenta del sistema aparte, protegida por permisos, a la que solo accede el proceso que lee el correo. El asistente no puede leerlo. Se conserva hasta que su propietario revoque el acceso.</li>
-      <li><strong>Correos que pasan el filtro</strong>: solo los de la bandeja de entrada de los últimos 3 días, y de cada uno solo los datos necesarios (remitente, asunto, fecha, si está leído y como mucho 1.500 caracteres del texto, sin adjuntos), en un archivo que se <strong>sobrescribe en cada lectura</strong>.</li>
+      <li><strong>Correos que pasan el filtro</strong>: solo los de los últimos 3 días de la bandeja de entrada y de las etiquetas donde se guardan los correos reenviados y los de la dirección de contacto, y de cada uno solo los datos necesarios (remitente, asunto, fecha, si está leído y como mucho 1.500 caracteres del texto, sin adjuntos), en un archivo que se <strong>sobrescribe en cada lectura</strong>.</li>
       <li><strong>Correos descartados por el filtro</strong>: no se guardan.</li>
       <li><strong>Resúmenes y conversaciones</strong>: en el historial de Aura, durante un <strong>máximo de 30 días</strong>. Después se borran automáticamente.</li>
       <li><strong>Copias de seguridad</strong>: las copias semanales del historial se guardan en dispositivos propios y se conservan 4 semanas. Por eso, un dato puede durar en ellas hasta unas 4 semanas más.</li>
@@ -141,6 +141,7 @@
   <section>
     <h2>Contacto</h2>
     <p>Para cualquier pregunta sobre esta política: <a href="mailto:aura.contacto.jt@gmail.com">aura.contacto.jt@gmail.com</a>.</p>
+    <p>Los mensajes que se envíen a esta dirección llegan al Gmail de su propietario, y Aura los trata como el resto de su correo, tal como se describe en esta política.</p>
   </section>
 </main>
 
