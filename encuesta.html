@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>¿Te gustaría tener tu propia Aura? · Aura</title>
+<meta name="description" content="Un cuestionario corto para saber si a más gente le interesaría un asistente como Aura.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#07070d">
+<link rel="stylesheet" href="estilo.css">
+<style>
+  main { padding-top: 3rem; max-width: 760px; }
+  h1 { font-size: clamp(2.2rem, 7vw, 3.6rem); letter-spacing: -0.03em; line-height: 1.08; margin: 1.2rem 0 1rem;
+    background: linear-gradient(90deg, var(--text), var(--a3), var(--a1)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .panel { margin-top: 2rem; padding: 1.8rem; }
+  .panel p { color: var(--muted); }
+  .panel p + p { margin-top: .8rem; }
+  .panel strong { color: var(--text); }
+  .cta { margin-top: 1.8rem; }
+  .fine { margin-top: 1rem; font-size: .85rem; color: var(--muted); }
+  ul.q { margin: 1rem 0 0 1.2rem; color: var(--muted); }
+  ul.q li { margin: .3rem 0; }
+  ul.q li::marker { color: var(--a3); }
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+<div class="grain" aria-hidden="true"></div>
+
+<main>
+  <a class="back" href="./">← Volver a Aura</a>
+  <h1>¿Te gustaría tener tu propia Aura?</h1>
+  <p class="section-lead">Aura es un proyecto personal. Estoy viendo si a más gente le interesaría tener algo así. <strong>No se vende nada</strong>, al menos de momento: solo quiero saber tu opinión.</p>
+
+  <div class="panel">
+    <p>Son seis preguntas cortas y se tarda un par de minutos:</p>
+    <ul class="q">
+      <li>Para qué lo usarías.</li>
+      <li>Qué te frustra o te hace perder tiempo en el día a día.</li>
+      <li>Qué te echaría para atrás.</li>
+      <li>Si ya usas algún asistente y qué le falta.</li>
+      <li>Cuánto pagarías por algo así.</li>
+      <li>Tu correo, si quieres que te avise (opcional).</li>
+    </ul>
+    <div class="cta">
+      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeubyXTh5cmYZ9YH-mIOU8Pca17abtQkRij6vIFpAuHtEl4RA/viewform" target="_blank" rel="noopener noreferrer">Responder el cuestionario ↗</a>
+    </div>
+    <p class="fine">El cuestionario es de Google Forms y se rige por la <a href="https://policies.google.com/privacy?hl=es" target="_blank" rel="noopener noreferrer">política de privacidad de Google</a>; es anónimo salvo que dejes tu correo.</p>
+  </div>
+</main>
+
+<footer>
+  <span>© 2026 Aura · proyecto personal</span>
+  <nav><a href="./">Inicio</a><a href="privacidad.html">Política de privacidad</a></nav>
+</footer>
+</body>
+</html>

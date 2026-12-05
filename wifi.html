@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>QR de la wifi para invitados · Aura</title>
+<meta name="description" content="Crea un QR para que tus invitados se conecten a la wifi. Se genera en tu navegador: no se guarda ni se envía nada.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#07070d">
+<link rel="stylesheet" href="estilo.css">
+<style>
+  main { padding-top: 3rem; }
+  h1 { font-size: clamp(2.2rem, 7vw, 3.6rem); letter-spacing: -0.03em; line-height: 1.05; margin: 1.2rem 0 .6rem;
+    background: linear-gradient(90deg, var(--text), var(--a2), var(--a1)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .privacy { display: flex; gap: .8rem; align-items: flex-start; margin: 1.4rem 0 2rem; padding: 1rem 1.2rem; border-radius: 14px;
+    background: rgba(52,211,153,.08); border: 1px solid rgba(52,211,153,.3); color: var(--text); font-size: .95rem; max-width: 70ch; }
+  .privacy b { color: #6ee7b7; }
+  .layout { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start; }
+  @media (max-width: 800px) { .layout { grid-template-columns: 1fr; } }
+  label { display: block; font-size: .9rem; font-weight: 600; margin: 1rem 0 .4rem; }
+  label:first-child { margin-top: 0; }
+  input[type=text], input[type=password], select {
+    width: 100%; padding: .8rem .95rem; border-radius: 12px; border: 1px solid var(--line); background: rgba(0,0,0,.3);
+    color: var(--text); font: inherit; font-size: 16px; }
+  select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+    background-position: calc(100% - 20px) 55%, calc(100% - 15px) 55%; background-size: 5px 5px; background-repeat: no-repeat; }
+  select option { background: #15151f; }
+  .pw { position: relative; }
+  .pw input { padding-right: 5.5rem; }
+  .pw button { position: absolute; right: .4rem; top: 50%; transform: translateY(-50%); font: inherit; font-size: .85rem;
+    border: 0; border-radius: 8px; padding: .4rem .6rem; background: rgba(255,255,255,.08); color: var(--text); cursor: pointer; }
+  .check { display: flex; align-items: center; gap: .55rem; font-weight: 400; color: var(--muted); margin-top: .9rem; cursor: pointer; }
+  .check input { width: 18px; height: 18px; accent-color: var(--a1); }
+  .hint { color: var(--muted); font-size: .82rem; margin-top: .35rem; }
+  .err { color: #ff8fa3; font-size: .88rem; margin-top: .6rem; min-height: 1.2em; }
+
+  .tarjeta { background: #fff; color: #111; border-radius: 22px; padding: 1.6rem 1.4rem 1.4rem; text-align: center;
+    box-shadow: 0 30px 80px -30px rgba(124,92,255,.6); }
+  .tarjeta .tt { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; }
+  .tarjeta .st { color: #555; font-size: .92rem; margin-bottom: 1rem; }
+  #qr { width: min(300px, 100%); aspect-ratio: 1; image-rendering: pixelated; display: block; margin: 0 auto; }
+  .datos { margin-top: 1rem; font-size: 1rem; word-break: break-all; }
+  .datos div { margin: .2rem 0; }
+  .datos span { color: #666; }
+  .datos b { font-family: ui-monospace, Consolas, monospace; font-size: 1.05rem; }
+  .vacio { color: #888; padding: 3rem 1rem; }
+  .acciones { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.1rem; justify-content: center; }
+  .aviso { color: var(--muted); font-size: .85rem; margin-top: 1rem; text-align: center; }
+
+  @media print {
+    @page { margin: 15mm; }
+    body { background: #fff !important; }
+    .aurora, .grain, header, .privacy, .formulario, .acciones, .aviso, footer { display: none !important; }
+    main { padding: 0; width: 100%; }
+    .layout { display: block; }
+    .tarjeta { box-shadow: none; border: 2px solid #111; max-width: 120mm; margin: 0 auto; }
+    #qr { width: 80mm; }
+  }
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+<div class="grain" aria-hidden="true"></div>
+
+<main>
+  <header>
+    <a class="back" href="./">← Volver a Aura</a>
+    <p class="kicker" style="margin-top:1.2rem">Una pequeña herramienta de Aura</p>
+    <h1 style="margin-top:.3rem">QR de la wifi para invitados</h1>
+    <p class="section-lead">Escribe los datos de tu wifi y te sale un código. Tus invitados lo escanean con la cámara del móvil y se conectan sin teclear la contraseña.</p>
+  </header>
+
+  <p class="privacy"><span aria-hidden="true">🔒</span><span><b>Todo pasa en tu navegador.</b> El QR se crea en tu propio móvil u ordenador: no se guarda ni se envía nada a ningún sitio. Si cierras o recargas la página, los datos desaparecen.</span></p>
+
+  <div class="layout">
+    <form class="panel formulario" id="form" autocomplete="off">
+      <label for="ssid">Nombre de la red (SSID)</label>
+      <input type="text" id="ssid" maxlength="32" placeholder="Por ejemplo: MiCasa_5G" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <p class="hint">Escríbelo exactamente igual, con mayúsculas y espacios.</p>
+
+      <label for="tipo">Seguridad</label>
+      <select id="tipo">
+        <option value="WPA">WPA / WPA2 (lo más habitual)</option>
+        <option value="WPA3">WPA3</option>
+        <option value="nopass">Abierta (sin contraseña)</option>
+      </select>
+
+      <div id="bloque-pw">
+        <label for="pw">Contraseña</label>
+        <div class="pw">
+          <input type="password" id="pw" maxlength="63" autocomplete="off" autocapitalize="off" spellcheck="false">
+          <button type="button" id="ver" aria-pressed="false">Mostrar</button>
+        </div>
+      </div>
+
+      <label class="check"><input type="checkbox" id="oculta"> La red está oculta</label>
+      <label class="check"><input type="checkbox" id="mostrar-pw" checked> Escribir la contraseña en la tarjeta</label>
+      <p class="err" id="err" role="alert"></p>
+    </form>
+
+    <div>
+      <div class="tarjeta" id="tarjeta">
+        <div class="tt">📶 Wifi para invitados</div>
+        <div class="st">Apunta con la cámara del móvil</div>
+        <canvas id="qr" width="300" height="300" aria-label="Código QR de la wifi" role="img" hidden></canvas>
+        <div class="vacio" id="vacio">Escribe el nombre de la red para ver el QR.</div>
+        <div class="datos" id="datos" hidden>
+          <div><span>Red:</span> <b id="d-ssid"></b></div>
+          <div id="d-pw-fila"><span>Contraseña:</span> <b id="d-pw"></b></div>
+        </div>
+      </div>
+      <div class="acciones">
+        <button class="btn" type="button" id="descargar" disabled>⬇️ Descargar imagen</button>
+        <button class="btn ghost" type="button" id="imprimir" disabled>🖨️ Imprimir</button>
+      </div>
+      <p class="aviso">Ojo: quien tenga una foto del QR puede conectarse a tu wifi. Compártelo solo con quien quieras.</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <span>© 2026 Aura · proyecto personal</span>
+  <nav><a href="./">Inicio</a><a href="privacidad.html">Política de privacidad</a></nav>
+</footer>
+
+<script src="qr.js"></script>
+<script src="wifi.js"></script>
+</body>
+</html>
