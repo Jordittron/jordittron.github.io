@@ -77,10 +77,11 @@
 
   <section>
     <h2>Datos de Google a los que accede</h2>
-    <p>Aura accede, <strong>solo en modo lectura</strong>, a la cuenta de Google de su propietario con estos permisos:</p>
+    <p>Aura accede a la cuenta de Google de su propietario <strong>en modo lectura</strong>, salvo en un calendario propio que ella misma crea, con estos permisos:</p>
     <ul>
       <li><code>gmail.readonly</code>: leer los correos de Gmail. No puede enviar, borrar, mover ni marcar correos como leídos.</li>
       <li><code>calendar.readonly</code>: leer los eventos de Google Calendar. No puede crear, cambiar ni borrar eventos.</li>
+      <li><code>calendar.app.created</code>: crear un calendario propio, «Horario real (Aura)», y crear, cambiar y borrar eventos <strong>solo en los calendarios que Aura ha creado</strong>. Con este permiso no puede ver ni cambiar los demás calendarios, ni compartir nada. Se guarda en un token aparte que solo usa el proceso que mantiene ese calendario.</li>
     </ul>
     <p>Esto incluye los correos que su propietario reenvía a su Gmail desde otras cuentas de correo suyas y los que llegan a la dirección de contacto de Aura, que también se reenvían a ese Gmail. No accede a ningún otro dato de Google ni a cuentas de otras personas.</p>
   </section>
@@ -92,6 +93,7 @@
       <li>Resúmenes de los correos nuevos que le importan.</li>
       <li>Avisos de correos importantes.</li>
       <li>Recordatorios de los próximos eventos del calendario.</li>
+      <li>Mantener el calendario «Horario real (Aura)»: una copia del horario de clases que su propietario tiene suscrito en Google Calendar, con las sesiones de prácticas corregidas según los documentos de cada asignatura y los cambios que su propietario confirma.</li>
       <li>Responder a lo que su propietario pregunte sobre su propio correo y su agenda.</li>
     </ul>
     <p>Antes de que un correo llegue a cualquier modelo de IA, un filtro automático descarta los correos de seguridad (códigos de verificación, enlaces de acceso o de cambio de contraseña), que nunca se procesan ni se guardan. De los correos de bancos y pagos solo se avisa de que han llegado, sin leer su contenido. En el resto se sustituyen los números largos y los enlaces antes de procesarlos.</p>
@@ -118,9 +120,10 @@
     <h2>Dónde se guardan y durante cuánto tiempo</h2>
     <p>Los datos de Google se guardan en un dispositivo propio. Aparte de Google (Gemini) y Telegram, descritos arriba, no se suben a ningún otro servicio.</p>
     <ul>
-      <li><strong>Token de acceso de Google</strong>: lo guarda una cuenta del sistema aparte, protegida por permisos, a la que solo accede el proceso que lee el correo. El asistente no puede leerlo. Se conserva hasta que su propietario revoque el acceso.</li>
+      <li><strong>Tokens de acceso de Google</strong> (el de lectura y el del calendario propio): los guarda una cuenta del sistema aparte, protegida por permisos, a la que solo acceden los procesos que leen el correo y el calendario y que mantienen el calendario propio. El asistente no puede leerlos: pide los cambios del calendario propio con un archivo que un script valida (como mucho 30 cambios por petición y 60 al día). Se conservan hasta que su propietario revoque el acceso.</li>
       <li><strong>Correos que pasan el filtro</strong>: solo los de los últimos 3 días de la bandeja de entrada y de las etiquetas donde se guardan los correos reenviados y los de la dirección de contacto, y de cada uno solo los datos necesarios (remitente, asunto, fecha, si está leído y como mucho 1.500 caracteres del texto, sin adjuntos), en un archivo que se <strong>sobrescribe en cada lectura</strong>.</li>
       <li><strong>Correos descartados por el filtro</strong>: no se guardan.</li>
+      <li><strong>Horario</strong>: la copia del horario está en el calendario «Horario real (Aura)» de la cuenta de Google de su propietario y en un archivo local (título, hora, lugar) que se <strong>sobrescribe en cada sincronización</strong>. Las correcciones se guardan en local hasta que su propietario las deshace.</li>
       <li><strong>Resúmenes y conversaciones</strong>: en el historial de Aura, durante un <strong>máximo de 30 días</strong>. Después se borran automáticamente.</li>
       <li><strong>Copias de seguridad</strong>: las copias semanales del historial se guardan en dispositivos propios y se conservan 4 semanas. Por eso, un dato puede durar en ellas hasta unas 4 semanas más.</li>
       <li><strong>Memoria y notas</strong>: Aura no guarda el contenido de los correos en su memoria a largo plazo ni en notas, salvo que su propietario se lo pida expresamente.</li>
@@ -135,7 +138,7 @@
 
   <section>
     <h2>Cómo revocar el acceso</h2>
-    <p>El acceso se puede revocar en cualquier momento en <a href="https://myaccount.google.com/permissions" rel="noopener">myaccount.google.com/permissions</a>. Al revocarlo, el token deja de funcionar y Aura ya no puede leer el correo ni el calendario.</p>
+    <p>El acceso se puede revocar en cualquier momento en <a href="https://myaccount.google.com/permissions" rel="noopener">myaccount.google.com/permissions</a>. Al revocarlo, los dos tokens dejan de funcionar y Aura ya no puede leer el correo ni el calendario, ni cambiar su calendario propio. El calendario «Horario real (Aura)» sigue en la cuenta de su propietario, que puede borrarlo desde Google Calendar.</p>
   </section>
 
   <section>
